@@ -76,6 +76,12 @@ export default function Dashboard() {
   const workout = WORKOUT_BY_DAY[DOW]
   const progress = dayNum ? Math.min((dayNum / 75) * 100, 100) : 0
 
+  const startDate = getStartDate()
+  const endDate = startDate
+    ? new Date(new Date(startDate).getTime() + 74 * 24 * 60 * 60 * 1000)
+    : null
+  const isFuture = startDate && new Date(startDate).setHours(0,0,0,0) > TODAY.setHours(0,0,0,0)
+
   return (
     <div style={{ padding: '20px', maxWidth: '480px', margin: '0 auto' }}>
       {/* Day counter */}
@@ -108,9 +114,28 @@ export default function Dashboard() {
               }} />
             </div>
             <div style={{ fontSize: '12px', color: '#6b6960', marginTop: '6px' }}>
-              {Math.round(progress)}% complete
+              {Math.round(progress)}% complete · Done{' '}
+              <span style={{ color: '#e8f55a' }}>
+                {endDate.toLocaleDateString('en-US', { month: 'short', day: 'numeric' })}
+              </span>
             </div>
           </>
+        ) : isFuture ? (
+          <div>
+            <div style={{ fontSize: '36px', marginBottom: '12px' }}>⏳</div>
+            <div style={{ color: '#6b6960', fontSize: '15px', lineHeight: 1.6 }}>
+              Starting{' '}
+              <span style={{ color: '#e8f55a', fontWeight: 600 }}>
+                {new Date(startDate + 'T00:00:00').toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric' })}
+              </span>
+            </div>
+            <div style={{ color: '#6b6960', fontSize: '13px', marginTop: '6px' }}>
+              Done by{' '}
+              <span style={{ color: '#c8f55a' }}>
+                {endDate.toLocaleDateString('en-US', { month: 'long', day: 'numeric', year: 'numeric' })}
+              </span>
+            </div>
+          </div>
         ) : (
           <div>
             <div style={{ fontSize: '36px', marginBottom: '12px' }}>🏁</div>

@@ -80,8 +80,16 @@ export default function Settings() {
           value={startDate}
           onChange={e => setStartDateLocal(e.target.value)}
           style={S.input}
-          max={new Date().toISOString().split('T')[0]}
         />
+        {startDate && (
+          <p style={S.hint}>
+            Finishes on{' '}
+            <strong style={{ color: '#e8f55a' }}>
+              {new Date(new Date(startDate).getTime() + 74 * 24 * 60 * 60 * 1000)
+                .toLocaleDateString('en-US', { weekday: 'long', month: 'long', day: 'numeric', year: 'numeric' })}
+            </strong>
+          </p>
+        )}
         <button onClick={handleSaveDate} style={S.saveBtn}>Save Date</button>
         {savedDate && <p style={S.saved}>Saved!</p>}
       </div>
